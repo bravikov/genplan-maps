@@ -34,6 +34,8 @@ python3 -m http.server 8001
             krasnodar
             ...
 
+Пример структуры папки с тайлами и инструмент для нарезки изображения на тайлы смотрите в проекте [large-image-viewer](https://github.com/bravikov/large-image-viewer).  
+
 Перед дальнейшим запуском приложения нужно настроить окружение:
 
 ```bash
