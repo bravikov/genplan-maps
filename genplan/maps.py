@@ -10,7 +10,7 @@ maps_config = {
         'name': 'Казань (от 2020)',
         'maps': {
             'main': CityMap('Основная карта (функциональные зоны)',
-                            'Основная карта – Казань', 'kazan'),
+                            'Основная карта – Казань', 'kazan-maps/main'),
             'borders': CityMap('Границы',
                                'Границы – Казань', 'kazan-maps/borders'),
             'roads': CityMap('Дороги',
