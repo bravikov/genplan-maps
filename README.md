@@ -34,7 +34,7 @@ python3 -m http.server 8001
             krasnodar
             ...
 
-Пример структуры папки с тайлами и инструмент для нарезки изображения на тайлы смотрите в проекте [large-image-viewer](https://github.com/bravikov/large-image-viewer).  
+Пример структуры папки с тайлами и инструмент для нарезки изображения на тайлы смотрите в проекте [large-image-viewer](https://github.com/bravikov/large-image-viewer).
 
 Перед дальнейшим запуском приложения нужно настроить окружение:
 
@@ -68,11 +68,53 @@ http://192.168.1.101:8002/
 
 # Карты
 
-Публикация карт в Яндекс Облако:
+## Публикация карт
 
+### Настройка AWS CLI
+
+Установите AWS CLI на macOS:
+
+```bash
+brew install awscli
+aws --version
 ```
+
+Создайте отдельный профиль `genplan` для доступа к Яндекс Object Storage:
+
+```bash
+aws configure --profile genplan
+```
+
+Введите значения в интерактивном диалоге:
+
+- `AWS Access Key ID` — идентификатор статического ключа сервисного аккаунта с доступом к бакету `genplan-maps`.
+- `AWS Secret Access Key` — секретная часть этого ключа.
+- `Default region name` — `ru-central1`.
+- `Default output format` — `json`.
+
+AWS CLI сохранит ключи в `~/.aws/credentials`, а настройки профиля — в `~/.aws/config`. Подробнее о настройке доступа: [документация Яндекс Облака](https://yandex.cloud/ru/docs/storage/tools/aws-cli).
+
+Проверьте доступ к бакету:
+
+```bash
+aws --profile genplan --endpoint-url=https://storage.yandexcloud.net \
+  s3 ls s3://genplan-maps/
+```
+
+### Загрузка карт
+
+Из папки, содержащей `local-maps`, выполните:
+
+```bash
 cd local-maps/genplan-maps
-aws --endpoint-url=https://storage.yandexcloud.net s3 cp --recursive gelendzhik-maps s3://genplan-maps/gelendzhik-maps
+
+aws --profile genplan --endpoint-url=https://storage.yandexcloud.net \
+  s3 sync kazan-maps-2024 s3://genplan-maps/kazan-maps-2024 \
+  --exclude '*' \
+  --include '*.png' \
+  --include '*.js' \
+  && echo 'OK' \
+  || echo 'FAILED' >&2
 ```
 
 # Разработка
